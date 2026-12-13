@@ -1,0 +1,960 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAAZHVI | HEALTHXCARE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+:root{
+ --navy:#082d52;--blue:#087bdc;--sky:#43b5f5;--pale:#eaf5ff;
+ --bg:#f3f8fd;--text:#173651;--muted:#71869b;--line:#dce9f5;
+ --white:#fff;--shadow:0 12px 35px rgba(20,65,105,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+h1,h2,h3,h4,h5,p{margin-top:0}
+h2{font-size:23px}
+h3{font-size:18px}
+a{color:var(--blue)}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:700}
+.btn:hover{filter:brightness(.95)}
+.btn.light{background:#e9f5ff;color:var(--blue)}
+.btn.outline{background:white;border:1px solid var(--line);color:var(--text)}
+.btn.danger{background:#fff0f0;color:#c83d48}
+.btn.smallbtn{padding:7px 10px;font-size:12px}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;outline:none;margin:6px 0 13px}
+.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #087bdc16}
+label{font-size:13px;font-weight:700}
+textarea.field{min-height:90px;resize:vertical}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-weight:800}
+.tag{display:inline-block;background:#eaf5ff;color:#087bdc;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.iconbox{width:48px;height:48px;border-radius:14px;background:#e8f5ff;color:var(--blue);display:grid;place-items:center;font-size:23px;flex-shrink:0}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.notice{background:#fff8e9;border:1px solid #f1dfb8;border-radius:11px;padding:13px;font-size:12px;color:#755522;line-height:1.6}
+.success{background:#edfaf3;border:1px solid #ccebd8;color:#216842;border-radius:10px;padding:12px;font-size:13px}
+.danger-note{background:#fff0f0;border:1px solid #f1cccc;color:#8b3030;border-radius:10px;padding:12px;font-size:13px}
+.progress{height:9px;background:#eaf1f7;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#087bdc,#50bafa);border-radius:20px}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:450px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{color:#71869b;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+/* LOGIN */
+#loginScreen{min-height:100vh;display:grid;place-items:center;padding:25px;
+background:linear-gradient(120deg,#031f3edc,#087bdc88),
+url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1800") center/cover fixed}
+.loginbox{width:min(1080px,100%);min-height:620px;background:white;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;box-shadow:0 30px 90px #001a3766;animation:rise .6s ease}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.loginvisual{padding:48px;color:white;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#05294feF,#087bdc78),url("https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1200") center/cover}
+.logomark{width:78px;height:78px;border:2px solid #a5e6ff;border-radius:25px;display:grid;place-items:center;font-size:42px;background:#ffffff18}
+.loginvisual h1{font-size:44px;letter-spacing:2px;margin:28px 0 3px}
+.loginvisual h2{letter-spacing:4px;font-size:20px}
+.loginvisual p{line-height:1.8;color:#e5f4ff;max-width:420px}
+.loginchips{display:flex;flex-wrap:wrap;gap:8px}
+.loginchips span{border:1px solid #ffffff77;background:#ffffff1c;border-radius:25px;padding:8px 12px;font-size:11px}
+.loginform{padding:55px 48px;display:flex;flex-direction:column;justify-content:center}
+.loginform h2{font-size:29px;color:var(--navy);font-weight:800;margin-bottom:7px}
+.loginform .field{margin-bottom:18px}
+.loginbrand{color:var(--blue);font-size:34px;margin-bottom:18px}
+.demo-credentials{background:#eff7ff;border-radius:12px;padding:13px;font-size:12px;line-height:1.9;margin-top:17px;color:#355d7d}
+/* APP SHELL */
+#app{display:none}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:255px;background:linear-gradient(180deg,#07396d,#052747);color:white;padding:18px 12px;overflow:auto;z-index:20}
+.brand{text-align:center;padding:8px 5px 20px}
+.brandlogo{height:58px;width:58px;border:2px solid #8fe1ff;border-radius:19px;display:grid;place-items:center;margin:auto auto 8px;font-size:30px}
+.brand h2{font-size:23px;color:white;margin:0;font-weight:800}
+.brand small{letter-spacing:2px;color:#b8ddf8;font-size:10px}
+.navtitle{font-size:10px;color:#8dbce3;letter-spacing:1.5px;margin:17px 12px 6px}
+.navitem{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:3px 0;border-radius:10px;color:#e7f4ff;font-size:12px;cursor:pointer;transition:.2s}
+.navitem i{font-size:17px;width:21px;text-align:center}
+.navitem:hover,.navitem.active{background:#087bdc;color:white}
+.main{margin-left:255px;min-height:100vh}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 25px;position:sticky;top:0;z-index:10;gap:15px}
+.searchbox{position:relative;width:min(400px,45%)}
+.searchbox i{position:absolute;left:14px;top:12px;color:var(--blue)}
+.searchbox input{width:100%;padding:11px 12px 11px 39px;border:1px solid var(--line);border-radius:25px;background:#f7fbff}
+.topright{display:flex;align-items:center;gap:10px}
+.toplogo{font-weight:800;color:var(--navy);font-size:13px}
+.toplogo i{color:var(--blue);font-size:24px;vertical-align:middle}
+.content{padding:23px;max-width:1600px;margin:auto}
+.page{display:none}
+.page.active{display:block;animation:rise .25s ease}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.pagehead p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.hero{min-height:255px;border-radius:21px;padding:34px;color:white;display:flex;align-items:center;background:linear-gradient(90deg,#053b77 0%,#087bdce8 57%,#087bdc44 100%),url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1500") center/cover;box-shadow:var(--shadow)}
+.hero h1{font-size:31px;font-weight:800;max-width:590px}
+.hero p{color:#e8f5ff;line-height:1.7}
+.metric{display:flex;align-items:center;gap:13px;padding:17px}
+.metric strong{display:block;font-size:24px;margin:5px 0}
+.metric small{color:var(--muted)}
+.quick{cursor:pointer;transition:.2s;text-align:center;padding:16px}
+.quick:hover{transform:translateY(-3px);border-color:#90c9f2}
+.quick i{font-size:25px;color:var(--blue);display:block;margin-bottom:8px}
+.quick span{font-size:12px;font-weight:700}
+.timeline{border-left:2px solid #a9d6f6;margin:15px 0 0 8px;padding-left:20px}
+.timelineitem{position:relative;margin:0 0 19px}
+.timelineitem:before{content:"";position:absolute;left:-26px;top:3px;width:10px;height:10px;background:var(--blue);border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px #a9d6f6}
+.listitem{padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}
+.listitem:last-child{border:0}
+.chartbox{height:235px;position:relative}
+.modalback{position:fixed;inset:0;background:#061d35aa;display:none;place-items:center;z-index:99;padding:15px}
+.modal{background:white;padding:24px;border-radius:17px;width:min(450px,100%)}
+.toast{position:fixed;right:20px;bottom:20px;background:#07396d;color:white;padding:14px 18px;border-radius:12px;z-index:100;box-shadow:var(--shadow);display:none}
+@media(max-width:1000px){
+ .sidebar{width:72px;padding:12px 6px}
+ .brand h2,.brand small,.navtitle,.navitem span{display:none}
+ .brandlogo{width:46px;height:46px;font-size:23px}
+ .navitem{justify-content:center;padding:13px 4px}
+ .main{margin-left:72px}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .loginbox{grid-template-columns:1fr}
+ .loginvisual{min-height:265px;padding:25px}
+ .loginvisual h1{font-size:33px;margin-top:15px}
+ .loginform{padding:30px 25px}
+ .content{padding:13px}
+ .topbar{height:auto;flex-wrap:wrap;padding:12px}
+ .searchbox{width:100%;max-width:none}
+ .toplogo{display:none}
+ .g2,.g3{grid-template-columns:1fr}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .hero{padding:23px;min-height:230px}
+ .hero h1{font-size:24px}
+ .pagehead{align-items:flex-start;flex-direction:column}
+}
+@media print{
+ .sidebar,.topbar,.no-print{display:none!important}
+ .main{margin:0}
+ .page{display:none!important}
+ #doctor.page{display:block!important}
+ body{background:white}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="loginScreen">
+ <div class="loginbox">
+  <div class="loginvisual">
+   <div>
+    <div class="logomark"><i class="bi bi-heart-pulse"></i></div>
+    <h1>VAAZHVI</h1><h2>HEALTHXCARE</h2>
+    <p>Your personal healthcare companion. Manage your health records, understand your reports and build healthier daily routines.</p>
+    <div class="loginchips">
+     <span><i class="bi bi-shield-check"></i> Health Records</span>
+     <span><i class="bi bi-activity"></i> Wellness Tracking</span>
+     <span><i class="bi bi-file-medical"></i> Report Manager</span>
+    </div>
+   </div>
+   <div><h3>Your Health. Our Care.</h3><small>TRACK · MANAGE · LIVE HEALTHY</small></div>
+  </div>
+  <div class="loginform">
+   <div class="loginbrand"><i class="bi bi-heart-pulse-fill"></i></div>
+   <h2>Welcome Back</h2>
+   <p class="muted">Sign in to continue your health journey.</p>
+   <label>Email Address</label>
+   <input class="field" id="loginEmail" type="email" placeholder="Enter your email">
+   <label>Password</label>
+   <div style="position:relative">
+    <input class="field" id="loginPassword" type="password" placeholder="Enter password">
+    <button class="btn light smallbtn" style="position:absolute;right:5px;top:7px" onclick="togglePass()"><i class="bi bi-eye"></i></button>
+   </div>
+   <button class="btn" style="width:100%;padding:14px" onclick="login()">Sign In <i class="bi bi-arrow-right"></i></button>
+   <div class="demo-credentials">
+    <b>DEMO ACCOUNT</b><br>
+    Email: ananya@vaazhvi.demo<br>
+    Password: Vaazhvi@123
+   </div>
+   <p class="small muted" style="margin-top:15px">Student project prototype · Fictional sample patient data</p>
+  </div>
+ </div>
+</section>
+
+<!-- APP -->
+<div id="app">
+<aside class="sidebar">
+ <div class="brand">
+  <div class="brandlogo"><i class="bi bi-heart-pulse"></i></div>
+  <h2>VAAZHVI</h2><small>HEALTHXCARE</small>
+ </div>
+ <div class="navtitle">MAIN MENU</div>
+ <div class="navitem active" data-page="dashboard"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></div>
+ <div class="navitem" data-page="profile"><i class="bi bi-person-vcard"></i><span>Patient Profile</span></div>
+ <div class="navitem" data-page="history"><i class="bi bi-clock-history"></i><span>Medical History</span></div>
+ <div class="navtitle">HEALTH MANAGEMENT</div>
+ <div class="navitem" data-page="reports"><i class="bi bi-file-earmark-medical"></i><span>Health Reports</span></div>
+ <div class="navitem" data-page="compare"><i class="bi bi-graph-up-arrow"></i><span>Report Comparison</span></div>
+ <div class="navitem" data-page="doctor"><i class="bi bi-file-medical"></i><span>Doctor Summary</span></div>
+ <div class="navitem" data-page="vaccines"><i class="bi bi-shield-plus"></i><span>Vaccination</span></div>
+ <div class="navitem" data-page="scanner"><i class="bi bi-capsule"></i><span>Medicine Scanner</span></div>
+ <div class="navtitle">DAILY WELLNESS</div>
+ <div class="navitem" data-page="wellness"><i class="bi bi-heart-pulse"></i><span>Wellness Tracker</span></div>
+ <div class="navitem" data-page="analytics"><i class="bi bi-bar-chart-line"></i><span>Health Analytics</span></div>
+ <div class="navitem" data-page="reminders"><i class="bi bi-alarm"></i><span>Reminders & Alarms</span></div>
+ <div class="navtitle">HEALTH SERVICES</div>
+ <div class="navitem" data-page="firstaid"><i class="bi bi-plus-square"></i><span>First Aid Assistant</span></div>
+ <div class="navitem" data-page="hospital"><i class="bi bi-hospital"></i><span>Hospital Finder</span></div>
+ <div class="navitem" data-page="blood"><i class="bi bi-droplet-half"></i><span>Blood Availability</span></div>
+ <div class="navitem" data-page="alerts"><i class="bi bi-bell"></i><span>Health Alerts</span></div>
+ <div class="navitem" data-page="ask"><i class="bi bi-search-heart"></i><span>Ask VAAZHVI</span></div>
+ <div class="navtitle">ACCOUNT</div>
+ <div class="navitem" data-page="privacy"><i class="bi bi-shield-lock"></i><span>Privacy & Consent</span></div>
+ <div class="navitem" onclick="logout()"><i class="bi bi-box-arrow-left"></i><span>Logout</span></div>
+</aside>
+
+<main class="main">
+ <header class="topbar no-print">
+  <div class="searchbox"><i class="bi bi-search"></i><input id="globalSearch" placeholder="Search VAAZHVI..." onkeydown="if(event.key==='Enter')globalSearchAction()"></div>
+  <div class="topright">
+   <button class="btn light smallbtn" onclick="toggleLanguage()">தமிழ் / EN</button>
+   <button class="btn outline smallbtn" onclick="go('reminders')"><i class="bi bi-bell"></i></button>
+   <div class="row"><div class="iconbox" style="width:37px;height:37px;border-radius:50%"><i class="bi bi-person"></i></div><div><b style="font-size:12px">Ananya</b><div class="small muted">Demo Patient</div></div></div>
+  </div>
+ </header>
+
+ <div class="content">
+
+ <!-- DASHBOARD -->
+ <section class="page active" id="dashboard">  <div class="hero">
+   <div>
+    <span class="tag" style="background:#ffffff25;color:white">PERSONAL HEALTH DASHBOARD</span>
+    <h1>Welcome to your healthier journey, Ananya.</h1>
+    <p>All your health information, reports and wellness activities in one place.</p>
+    <button class="btn" style="background:white;color:#07549c" onclick="go('wellness')">Explore Wellness <i class="bi bi-arrow-right"></i></button>
+   </div>
+  </div>
+  <div class="between" style="margin:20px 0 12px">
+   <div><h2 style="margin:0">Health Overview</h2><small class="muted">Your latest demo information</small></div>
+   <span class="tag">4-Month Patient Journey</span>
+  </div>
+  <div class="grid g4">
+   <div class="card metric"><div class="iconbox"><i class="bi bi-droplet-fill"></i></div><div><small>Water Intake</small><strong id="dashWater">6/8</strong><small>Glasses · sample</small></div></div>
+   <div class="card metric"><div class="iconbox"><i class="bi bi-moon-stars"></i></div><div><small>Sleep</small><strong id="dashSleep">7.5h</strong><small>Latest entry</small></div></div>
+   <div class="card metric"><div class="iconbox"><i class="bi bi-activity"></i></div><div><small>Activity</small><strong id="dashSteps">6,200</strong><small>Steps · sample</small></div></div>
+   <div class="card metric"><div class="iconbox"><i class="bi bi-file-earmark-medical"></i></div><div><small>Saved Reports</small><strong id="dashReports">3</strong><small>Available records</small></div></div>
+  </div>
+  <div class="grid g3" style="margin-top:17px">
+   <div class="card" style="grid-column:span 2">
+    <div class="between"><div><h3>Wellness at a Glance</h3><small class="muted">Sample weekly activity</small></div><span class="tag">Weekly</span></div>
+    <div class="chartbox"><canvas id="dashChart"></canvas></div>
+   </div>
+   <div class="card">
+    <h3>Quick Access</h3>
+    <div class="grid g2">
+     <div class="card quick" onclick="go('reports')"><i class="bi bi-file-medical"></i><span>Reports</span></div>
+     <div class="card quick" onclick="go('wellness')"><i class="bi bi-heart-pulse"></i><span>Wellness</span></div>
+     <div class="card quick" onclick="go('hospital')"><i class="bi bi-hospital"></i><span>Hospitals</span></div>
+     <div class="card quick" onclick="go('firstaid')"><i class="bi bi-plus-square"></i><span>First Aid</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="grid g2" style="margin-top:17px">
+   <div class="card"><h3>Recent Health Activity</h3><div id="recentActivity"></div></div>
+   <div class="card"><h3>Patient Journey</h3><div class="timeline">
+    <div class="timelineitem"><b>August 2026</b><p class="small muted">Demo profile created and initial health history recorded.</p></div>
+    <div class="timelineitem"><b>September 2026</b><p class="small muted">Daily wellness tracking entries added.</p></div>
+    <div class="timelineitem"><b>October 2026</b><p class="small muted">Sample health report and vaccination records saved.</p></div>
+    <div class="timelineitem"><b>November 2026</b><p class="small muted">Follow-up sample records and summary generated.</p></div>
+   </div></div>
+  </div>
+  <div class="notice" style="margin-top:16px"><b>Demo information:</b> Ananya and all records shown in this website are fictional sample data created for a college project presentation.</div>
+ </section>
+
+ <!-- PROFILE -->
+ <section class="page" id="profile">
+  <div class="pagehead"><div><h2>Patient Profile</h2><p>Manage personal and health information.</p></div><span class="tag">Demo Patient</span></div>
+  <div class="card">
+   <div class="grid g2">
+    <div><label>Full Name</label><input class="field" id="pfName"></div>
+    <div><label>Age</label><input class="field" id="pfAge" type="number"></div>
+    <div><label>Blood Group</label><select class="field" id="pfBlood"><option>B+</option><option>A+</option><option>A-</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option><option>Unknown</option></select></div>
+    <div><label>City</label><input class="field" id="pfCity"></div>
+    <div><label>Emergency Contact</label><input class="field" id="pfEmergency"></div>
+    <div><label>Known Allergies</label><input class="field" id="pfAllergy"></div>
+   </div>
+   <label>Past Medical History</label><textarea class="field" id="pfHistory"></textarea>
+   <label>Current Medication Notes</label><textarea class="field" id="pfMedication"></textarea>
+   <button class="btn" onclick="saveProfile()">Save Profile</button>
+   <div id="profileMsg" style="margin-top:12px"></div>
+  </div>
+ </section>
+
+ <!-- HISTORY -->
+ <section class="page" id="history">
+  <div class="pagehead"><div><h2>Medical History</h2><p>Past health records and patient timeline.</p></div><button class="btn" onclick="document.getElementById('historyForm').classList.toggle('hidden')">+ Add Record</button></div>
+  <div class="card hidden" id="historyForm">
+   <label>Date</label><input class="field" id="histDate" type="date">
+   <label>Record category</label><select class="field" id="histType"><option>Consultation</option><option>Past Medical History</option><option>Treatment</option><option>Allergy</option><option>Other</option></select>
+   <label>Details</label><textarea class="field" id="histDetails"></textarea>
+   <button class="btn" onclick="addHistory()">Save Record</button>
+  </div>
+  <div class="card" style="margin-top:15px"><div id="historyList"></div></div>
+ </section>
+
+ <!-- REPORTS -->
+ <section class="page" id="reports">
+  <div class="pagehead"><div><h2>Health Reports</h2><p>Upload, read and save patient reports.</p></div><span class="tag">Report Centre</span></div>
+  <div class="grid g2">
+   <div class="card">
+    <h3>Upload a Report</h3>
+    <label>Select PDF, image or text file</label><input class="field" id="reportFile" type="file" accept=".pdf,image/*,.txt">
+    <button class="btn" onclick="extractReport()">Extract Report Text</button>
+    <p class="small muted" id="reportStatus" style="margin-top:12px"></p>
+    <label>Extracted / pasted report text</label><textarea class="field" id="reportText" rows="8" placeholder="Extracted text will appear here. You can also paste report text."></textarea>
+    <label>Report date</label><input class="field" type="date" id="reportDate">
+    <label>Report name</label><input class="field" id="reportName" placeholder="Example: Blood test report">
+    <button class="btn" onclick="saveReport()">Save Report</button>
+   </div>
+   <div class="card">
+    <h3>Report Explanation</h3>
+    <p class="muted small">Understand common laboratory terms in simple language.</p>
+    <button class="btn light" onclick="explainReport()">Explain Recognised Terms</button>
+    <div id="reportExplain" class="listitem" style="margin-top:12px">Your explanation will appear here.</div>
+    <div class="notice" style="margin-top:15px">The tool explains common terms only. It does not diagnose or determine whether a test result is normal. Always verify the values, units and reference ranges with a qualified healthcare professional.</div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Saved Reports</h3><div id="savedReports"></div></div>
+ </section>
+
+ <!-- COMPARISON -->
+ <section class="page" id="compare">
+  <div class="pagehead"><div><h2>Report Comparison</h2><p>Compare sample values from different dates.</p></div></div>
+  <div class="card">
+   <div class="notice">Illustrative data only. These values are not real patient test results and must not be used for clinical decisions.</div>
+   <div class="grid g3" style="margin-top:15px">
+    <div><label>Select Test</label><select class="field" id="compareTest" onchange="drawComparison()"><option value="haemoglobin">Haemoglobin (g/dL)</option><option value="glucose">Fasting glucose (mg/dL)</option><option value="cholesterol">Total cholesterol (mg/dL)</option></select></div>
+    <div><label>Earlier report</label><select class="field" id="compareOld" onchange="drawComparison()"><option value="0">August 2026</option><option value="1">September 2026</option></select></div>
+    <div><label>Later report</label><select class="field" id="compareNew" onchange="drawComparison()"><option value="3">November 2026</option><option value="2">October 2026</option></select></div>
+   </div>
+   <div id="comparisonText" class="success"></div>
+   <div class="chartbox" style="margin-top:15px"><canvas id="compareChart"></canvas></div>
+  </div>
+ </section>
+
+ <!-- DOCTOR SUMMARY -->
+ <section class="page" id="doctor">
+  <div class="pagehead"><div><h2>Doctor Summary Generator</h2><p>Compile saved information into a printable summary.</p></div><div class="row no-print"><button class="btn" onclick="generateDoctor()">Generate</button><button class="btn outline" onclick="window.print()">Print / Save PDF</button></div></div>
+  <div class="card" id="doctorOutput"><div class="empty">Select Generate to prepare the patient summary.</div></div>
+  <div class="notice no-print" style="margin-top:12px">Review all details before sharing. This prototype does not transmit patient data to a hospital or doctor.</div>
+ </section>
+
+ <!-- VACCINES -->
+ <section class="page" id="vaccines">
+  <div class="pagehead"><div><h2>Vaccination Manager</h2><p>Keep a record of vaccinations and due dates.</p></div></div>
+  <div class="card">
+   <div class="grid g3">
+    <div><label>Vaccine Name</label><input class="field" id="vacName" placeholder="Vaccine name"></div>
+    <div><label>Date Taken</label><input class="field" id="vacDate" type="date"></div>
+    <div><label>Next Due Date</label><input class="field" id="vacDue" type="date"></div>
+   </div>
+   <button class="btn" onclick="addVaccine()">Add Vaccination Record</button>
+   <hr><h3>Saved Vaccinations</h3><div id="vaccineList"></div>
+  </div>
+ </section>
+
+ <!-- MEDICINE SCANNER -->
+ <section class="page" id="scanner">
+  <div class="pagehead"><div><h2>Medicine Package Scanner</h2><p>Extract printed information from medicine packaging.</p></div></div>
+  <div class="grid g2">
+   <div class="card">
+    <h3>Upload Package Image</h3>
+    <input class="field" type="file" id="medicineFile" accept="image/*">
+    <button class="btn" onclick="scanMedicine()">Read Package Image</button>
+    <p class="small muted" id="medicineStatus" style="margin-top:10px"></p>
+    <label>Recognised text</label><textarea class="field" id="medicineText" rows="7"></textarea>
+   </div>
+   <div class="card">
+    <h3>Review Checklist</h3>
+    <p class="small muted">Check the recognised text against the original packaging.</p>
+    <ul class="small" style="line-height:2">
+     <li>Medicine name and strength</li><li>Printed ingredients</li><li>Expiry date</li><li>Manufacturer details</li><li>Allergy information</li>
+    </ul>
+    <div class="notice">OCR may misread text. A possible allergy match is not a diagnosis. No match does not mean a medicine is safe. Ask a pharmacist or doctor to verify before use.</div>
+   </div>
+  </div>
+ </section>
+
+ <!-- WELLNESS -->
+ <section class="page" id="wellness">
+  <div class="pagehead"><div><h2>Daily Wellness Tracker</h2><p>Record your daily lifestyle activities.</p></div><span class="tag">Daily Journal</span></div>
+  <div class="card">
+   <div class="grid g2">
+    <div><label>Date</label><input class="field" id="wellDate" type="date"></div>
+    <div><label>Water intake (glasses)</label><input class="field" id="wellWater" type="number" min="0" max="40"></div>
+    <div><label>Sleep duration (hours)</label><input class="field" id="wellSleep" type="number" min="0" max="24" step=".5"></div>
+    <div>
+     <label>Step Counter</label>
+     <div class="card" style="padding:14px;margin:6px 0 13px;box-shadow:none;background:#f7fbff">
+      <div class="between"><strong id="stepCountDisplay" style="font-size:27px;color:var(--blue)">0</strong><span class="tag" id="stepCounterStatus">Not started</span></div>
+      <div class="row" style="margin-top:10px;flex-wrap:wrap">
+       <button class="btn smallbtn" id="stepStartBtn" type="button" onclick="startStepCounter()">Start Counter</button>
+       <button class="btn light smallbtn" id="stepPauseBtn" type="button" onclick="pauseStepCounter()" disabled>Pause</button>
+       <button class="btn outline smallbtn" type="button" onclick="resetStepCounter()">Reset</button>
+      </div>
+      <p class="small muted" id="stepCounterMessage" style="margin:10px 0 0">Keep your phone with you while walking. Motion-sensor counting depends on device and browser support.</p>
+     </div>
+     <input id="wellSteps" type="hidden" value="0">
+    </div>
+   </div>
+   <label>Food / meal notes</label><textarea class="field" id="wellFood" placeholder="Record meal notes"></textarea>
+   <label>Additional wellness notes</label><textarea class="field" id="wellNotes" placeholder="Optional daily notes"></textarea>
+   <button class="btn" onclick="saveWellness()">Save Wellness Entry</button>
+  </div>
+  <div class="card" style="margin-top:15px"><h3>Previous Entries</h3><div id="wellnessList"></div></div>
+ </section>
+
+ <!-- ANALYTICS -->
+ <section class="page" id="analytics">
+  <div class="pagehead"><div><h2>Health Progress Analytics</h2><p>Explore monthly wellness trends from saved entries.</p></div></div>
+  <div class="grid g2">
+   <div class="card"><h3>Water Intake</h3><div class="chartbox"><canvas id="waterChart"></canvas></div></div>
+   <div class="card"><h3>Sleep Duration</h3><div class="chartbox"><canvas id="sleepChart"></canvas></div></div>
+   <div class="card"><h3>Activity Steps</h3><div class="chartbox"><canvas id="stepsChart"></canvas></div></div>
+   <div class="card"><h3>Wellness Summary</h3><div id="analyticsSummary"></div></div>
+  </div>
+ </section>
+
+ <!-- REMINDERS -->
+ <section class="page" id="reminders">
+  <div class="pagehead"><div><h2>Reminders & Alarms</h2><p>Create personal routine reminders.</p></div></div>
+  <div class="grid g2">
+   <div class="card">
+    <h3>Create Reminder</h3>
+    <label>Reminder category</label><select class="field" id="remType"><option>Medicine reminder</option><option>Breakfast reminder</option><option>Lunch reminder</option><option>Water reminder</option><option>Sleep routine</option><option>Custom</option></select>
+    <label>Reminder message</label><input class="field" id="remMessage" placeholder="Enter reminder message">
+    <label>Time</label><input class="field" type="time" id="remTime">
+    <button class="btn" onclick="addReminder()">Save Reminder</button>
+    <button class="btn light" onclick="enableNotifications()">Enable Browser Notifications</button>
+   </div>
+   <div class="card"><h3>Your Reminders</h3><div id="reminderList"></div><div class="notice">The page must remain open for this demo's time checks. Reliable background alerts require a server and push-notification setup.</div></div>
+  </div>
+ </section>
+
+ <!-- FIRST AID -->
+ <section class="page" id="firstaid">
+  <div class="pagehead"><div><h2>First Aid Assistant</h2><p>Basic safety information in English and Tamil.</p></div></div>
+  <div class="grid g2">
+   <div class="card">
+    <h3>Choose a topic</h3>
+    <select class="field" id="aidChoice"><option value="burn">Minor burn</option><option value="cut">Minor cut</option><option value="fracture">Suspected fracture</option><option value="emergency">Serious emergency</option></select>
+    <div class="row"><button class="btn" onclick="showAid('en')">English Guidance</button><button class="btn light" onclick="showAid('ta')">தமிழ் வழிகாட்டல்</button></div>
+    <div id="aidOutput" class="listitem" style="margin-top:15px">Select a topic to see general safety information.</div>
+   </div>
+   <div class="card">
+    <h3>Voice Assistant</h3>
+    <p class="small muted">Use browser speech recognition if supported.</p>
+    <button class="btn" onclick="startVoice()"><i class="bi bi-mic"></i> Start Voice Input</button>
+    <p id="voiceText" class="listitem">Your recognised words will appear here.</p>
+    <button class="btn light" onclick="speakAid()">Read Guidance Aloud</button>
+    <div class="danger-note" style="margin-top:16px"><b>Emergency:</b> For serious symptoms, breathing difficulty, unconsciousness or chest pain, call 112 in India immediately. Do not delay emergency care to use this assistant.</div>
+   </div>
+  </div>
+ </section>
+
+ <!-- HOSPITAL -->
+ <section class="page" id="hospital">
+  <div class="pagehead"><div><h2>Hospital & Specialist Finder</h2><p>Search for healthcare facilities near a location.</p></div></div>
+  <div class="card">   <div class="grid g2">
+    <div><label>City / Area</label><input class="field" id="hospitalArea" placeholder="Enter location"></div>
+    <div><label>Specialty</label><select class="field" id="hospitalSpecialty"><option>Hospitals</option><option>General physician</option><option>Cardiology</option><option>Dermatology</option><option>Orthopaedics</option><option>Paediatrics</option><option>Eye hospital</option><option>Dental clinic</option></select></div>
+   </div>
+   <button class="btn" onclick="searchHospital()">Search on Map</button>
+   <button class="btn light" onclick="nearbyHospital()">Use My Location</button>
+   <div class="notice" style="margin-top:15px">Map search opens an external map service. Verify hospital details, specialist availability and emergency services directly with the facility.</div>
+   <p style="margin-top:15px"><a href="https://facility.abdm.gov.in/" target="_blank">ABDM Health Facility Registry</a></p>
+  </div>
+ </section>
+
+ <!-- BLOOD -->
+ <section class="page" id="blood">
+  <div class="pagehead"><div><h2>Blood Availability Finder</h2><p>Find official blood-bank information.</p></div></div>
+  <div class="card">
+   <div class="grid g2">
+    <div><label>Location</label><input class="field" id="bloodArea" placeholder="City / district"></div>
+    <div><label>Blood Group</label><select class="field" id="bloodGroup"><option>Any</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+   </div>
+   <button class="btn" onclick="searchBlood()">Open Official Blood Portal</button>
+   <div class="notice" style="margin-top:15px">Availability changes frequently. Confirm stock, eligibility and arrangements directly with the blood bank. This demo does not display live stock.</div>
+   <p style="margin-top:15px"><a href="https://eraktkosh.mohfw.gov.in/" target="_blank">e-RaktKosh – Government of India</a></p>
+  </div>
+ </section>
+
+ <!-- ALERTS -->
+ <section class="page" id="alerts">
+  <div class="pagehead"><div><h2>Health Alerts & Information</h2><p>Access trusted public-health information sources.</p></div></div>
+  <div class="grid g2">
+   <div class="card"><div class="row"><div class="iconbox"><i class="bi bi-building"></i></div><div><h3>Ministry of Health</h3><small class="muted">Government of India</small></div></div><p class="small muted">Official health announcements and advisories.</p><a href="https://www.mohfw.gov.in/" target="_blank">Visit official website →</a></div>
+   <div class="card"><div class="row"><div class="iconbox"><i class="bi bi-globe"></i></div><div><h3>World Health Organization</h3><small class="muted">Global health information</small></div></div><p class="small muted">Public-health guidance and updates.</p><a href="https://www.who.int/" target="_blank">Visit official website →</a></div>
+   <div class="card"><div class="row"><div class="iconbox"><i class="bi bi-info-circle"></i></div><div><h3>National Health Portal</h3><small class="muted">India</small></div></div><p class="small muted">Health information and services.</p><a href="https://www.nhp.gov.in/" target="_blank">Visit official website →</a></div>
+   <div class="card"><div class="row"><div class="iconbox"><i class="bi bi-shield-check"></i></div><div><h3>ABDM</h3><small class="muted">Digital health ecosystem</small></div></div><p class="small muted">Learn about India's digital health mission.</p><a href="https://abdm.gov.in/" target="_blank">Visit official website →</a></div>
+  </div>
+ </section>
+
+ <!-- ASK -->
+ <section class="page" id="ask">
+  <div class="pagehead"><div><h2>Ask VAAZHVI</h2><p>Search trusted health information.</p></div></div>
+  <div class="card">
+   <label>What would you like to learn about?</label>
+   <input class="field" id="askQuestion" placeholder="Example: What is haemoglobin?">
+   <button class="btn" onclick="askSearch()">Search Trusted Sources</button>
+   <div id="askAnswer" class="listitem" style="margin-top:14px">Search results will appear here.</div>
+   <div class="notice" style="margin-top:15px">This college demo links to trusted-source search results. It does not provide an AI-generated diagnosis. A real in-site AI answer feature needs a secure backend and approved API.</div>
+  </div>
+ </section>
+
+ <!-- PRIVACY -->
+ <section class="page" id="privacy">
+  <div class="pagehead"><div><h2>Privacy & Consent Centre</h2><p>Choose what is included in the printable doctor summary.</p></div></div>
+  <div class="card">
+   <h3>Report Sharing Preferences</h3>
+   <p class="small muted">These options control the local demo summary only.</p>
+   <label class="row"><input type="checkbox" id="consentProfile" checked> Include patient profile</label><hr>
+   <label class="row"><input type="checkbox" id="consentHistory" checked> Include medical history</label><hr>
+   <label class="row"><input type="checkbox" id="consentReports" checked> Include saved reports</label><hr>
+   <label class="row"><input type="checkbox" id="consentVaccines" checked> Include vaccination records</label><hr>
+   <label class="row"><input type="checkbox" id="consentWellness" checked> Include wellness records</label><hr>
+   <button class="btn" onclick="saveConsent()">Save Preferences</button>
+   <div id="consentMsg" style="margin-top:12px"></div>
+   <div class="notice" style="margin-top:15px">This prototype stores demo data in the current browser using localStorage. It is not a secure medical record system. Do not enter real sensitive health information.</div>
+  </div>
+ </section>
+
+ </div>
+</main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const DEMO_EMAIL="ananya@vaazhvi.demo";
+const DEMO_PASSWORD="Vaazhvi@123";
+const KEY="vaazhvi_college_demo_v3_";
+let charts={};
+let language="en";
+let currentPage="dashboard";
+let stepCounterActive=false;
+let stepCount=0;
+let stepLastPeak=0;
+let stepAboveThreshold=false;
+let stepMotionHandler=null;
+
+const seed={
+ profile:{
+  name:"Ananya",age:"24",blood:"B+",city:"Coimbatore",
+  emergency:"Demo contact – not a real number",
+  allergy:"Fictional sample: No known allergies reported in this demo profile.",
+  history:"Fictional sample history: Routine wellness follow-up entries. No real diagnosis or treatment is represented.",
+  medication:"No real prescription information. Sample profile only."
+ },
+ history:[
+  {date:"2026-08-10",type:"Profile",details:"Demo patient profile created. Initial health history recorded."},
+  {date:"2026-08-22",type:"Consultation",details:"Fictional routine consultation entry added for demonstration."},
+  {date:"2026-09-18",type:"Wellness",details:"Daily wellness journal started."},
+  {date:"2026-10-12",type:"Report",details:"Fictional sample laboratory report saved."},
+  {date:"2026-10-20",type:"Follow-up",details:"Sample follow-up entry added to patient timeline."},
+  {date:"2026-11-18",type:"Summary",details:"Four-month demo health summary prepared."}
+ ],
+ reports:[
+  {date:"2026-08-22",name:"Initial Health Record",text:"Fictional sample profile record. Not a real medical report."},
+  {date:"2026-10-12",name:"Illustrative Blood Test Report",text:"Fictional sample values for interface testing only. Haemoglobin: 12.5 g/dL. Fasting glucose: 92 mg/dL. Total cholesterol: 175 mg/dL. These values are not clinical data."},
+  {date:"2026-11-18",name:"November Wellness Summary",text:"Fictional sample wellness summary. No diagnosis."}
+ ],
+ vaccines:[
+  {name:"Sample vaccination record A",date:"2026-08-15",due:""},
+  {name:"Sample vaccination record B",date:"2026-10-05",due:""}
+ ],
+ wellness:[
+  {date:"2026-08-20",water:5,sleep:6.5,steps:4200,food:"Initial sample meal note",notes:"Demo entry"},
+  {date:"2026-09-18",water:5,sleep:7,steps:4900,food:"Regular meal notes",notes:"Demo entry"},
+  {date:"2026-10-20",water:6,sleep:7.5,steps:7100,food:"Balanced meal notes",notes:"Demo entry"},
+  {date:"2026-11-15",water:7,sleep:7,steps:5800,food:"Breakfast and lunch recorded",notes:"Demo entry"},
+  {date:"2026-11-30",water:6,sleep:7.5,steps:6200,food:"Home-cooked meal notes",notes:"Demo entry"}
+ ],
+ reminders:[
+  {message:"Water reminder",time:"10:00"},
+  {message:"Wellness routine reminder",time:"18:00"}
+ ],
+ consent:{profile:true,history:true,reports:true,vaccines:true,wellness:true}
+};
+const sampleTrends={
+ haemoglobin:[12.1,12.3,12.4,12.5],
+ glucose:[95,94,93,92],
+ cholesterol:[180,178,176,175]
+};
+
+function get(k){try{return JSON.parse(localStorage.getItem(KEY+k))}catch(e){return null}}
+function put(k,v){localStorage.setItem(KEY+k,JSON.stringify(v))}
+function initDemo(){
+ if(!get("seeded")){
+  Object.keys(seed).forEach(k=>put(k,seed[k]));
+  put("seeded",true);
+ }
+}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){
+ const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
+ setTimeout(()=>t.style.display="none",2600);
+}
+function togglePass(){
+ const p=document.getElementById("loginPassword");
+ p.type=p.type==="password"?"text":"password";
+}
+function login(){
+ const e=document.getElementById("loginEmail").value.trim().toLowerCase();
+ const p=document.getElementById("loginPassword").value;
+ if(e!==DEMO_EMAIL||p!==DEMO_PASSWORD){alert("Please use the demo login details displayed on the page.");return}
+ initDemo();
+ document.getElementById("loginScreen").style.display="none";
+ document.getElementById("app").style.display="block";
+ loadAll();
+ go("dashboard");
+}
+function logout(){
+ document.getElementById("app").style.display="none";
+ document.getElementById("loginScreen").style.display="grid";
+}
+function go(id){
+ currentPage=id;
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll(".navitem[data-page]").forEach(n=>n.classList.toggle("active",n.dataset.page===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="analytics")drawAnalytics();
+ if(id==="compare")drawComparison();
+ if(id==="doctor")generateDoctor();
+}
+document.querySelectorAll(".navitem[data-page]").forEach(n=>n.addEventListener("click",()=>go(n.dataset.page)));
+
+function toggleLanguage(){
+ language=language==="en"?"ta":"en";
+ toast(language==="ta"?"தமிழ் தேர்வு செய்யப்பட்டது. சில தகவல்கள் demo-வில் ஆங்கிலத்தில் உள்ளன.":"English selected.");
+}
+function loadAll(){
+ loadProfile();renderHistory();renderReports();renderVaccines();renderWellness();renderReminders();renderDashboard();loadConsent();
+}
+function loadProfile(){
+ const p=get("profile");
+ pfName.value=p.name||"";pfAge.value=p.age||"";pfBlood.value=p.blood||"B+";
+ pfCity.value=p.city||"";pfEmergency.value=p.emergency||"";
+ pfAllergy.value=p.allergy||"";pfHistory.value=p.history||"";pfMedication.value=p.medication||"";
+}
+function saveProfile(){
+ put("profile",{name:pfName.value,age:pfAge.value,blood:pfBlood.value,city:pfCity.value,
+ emergency:pfEmergency.value,allergy:pfAllergy.value,history:pfHistory.value,medication:pfMedication.value});
+ profileMsg.innerHTML="<div class='success'>Profile saved in this browser.</div>";
+ renderDashboard();
+}
+function renderHistory(){
+ const a=get("history")||[];
+ historyList.innerHTML=a.length?a.map(x=>`<div class="listitem"><div class="between"><b>${safe(x.type)}</b><span class="tag">${safe(x.date)}</span></div>${safe(x.details)}</div>`).join(""):"<div class='empty'>No history entries.</div>";
+}
+function addHistory(){
+ if(!histDetails.value.trim())return alert("Enter record details.");
+ const a=get("history")||[];
+ a.unshift({date:histDate.value||new Date().toISOString().slice(0,10),type:histType.value,details:histDetails.value});
+ put("history",a);histDetails.value="";historyForm.classList.add("hidden");renderHistory();renderDashboard();toast("History record added.");
+}
+function renderReports(){
+ const a=get("reports")||[];
+ savedReports.innerHTML=a.length?a.map((x,i)=>`<div class="listitem"><div class="between"><b>${safe(x.name)}</b><span class="tag">${safe(x.date)}</span></div><p>${safe(x.text)}</p><button class="btn light smallbtn" onclick="viewReport(${i})">View</button></div>`).join(""):"<div class='empty'>No reports saved.</div>";
+ dashReports.textContent=a.length;
+}
+function viewReport(i){
+ const r=(get("reports")||[])[i];if(!r)return;
+ reportName.value=r.name;reportDate.value=r.date;reportText.value=r.text;go("reports");
+}
+async function extractReport(){
+ const f=reportFile.files[0];if(!f)return alert("Choose a file first.");
+ reportStatus.textContent="Reading file...";
+ try{
+  if(f.type==="text/plain")reportText.value=await f.text();
+  else if(f.type==="application/pdf"||f.name.toLowerCase().endsWith(".pdf")){
+   const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+   let text="";
+   for(let i=1;i<=pdf.numPages;i++){
+    const page=await pdf.getPage(i);const c=await page.getTextContent();
+    text+=c.items.map(x=>x.str).join(" ")+"\n";
+   }
+   reportText.value=text||"No selectable text found. This may be a scanned PDF.";
+  }else if(f.type.startsWith("image/")){
+   const r=await Tesseract.recognize(f,"eng");reportText.value=r.data.text;
+  }else throw new Error("Unsupported file type");
+  reportStatus.textContent="Text extracted. Please verify all recognised values.";
+ }catch(e){reportStatus.textContent="Could not read file: "+e.message}
+}
+function saveReport(){
+ if(!reportText.value.trim())return alert("Add or extract report text first.");
+ const a=get("reports")||[];
+ a.unshift({date:reportDate.value||new Date().toISOString().slice(0,10),name:reportName.value||"Uploaded Report",text:reportText.value});
+ put("reports",a);renderReports();renderDashboard();toast("Report saved.");
+}
+function explainReport(){
+ const text=reportText.value.toLowerCase();
+ if(!text.trim())return alert("Paste or extract report text first.");
+ const terms={
+  haemoglobin:"Haemoglobin carries oxygen in red blood cells.",
+  hemoglobin:"Hemoglobin carries oxygen in red blood cells.",
+  glucose:"Glucose is a type of sugar measured in blood.",  hba1c:"HbA1c is a test related to average blood glucose over time.",
+  cholesterol:"Cholesterol is a type of lipid measured in blood.",
+  creatinine:"Creatinine is a substance measured when assessing kidney function.",
+  tsh:"TSH is a hormone test related to thyroid function.",
+  platelet:"Platelets help blood clot.",
+  wbc:"White blood cells are part of the immune system."
+ };
+ const found=Object.keys(terms).filter(k=>text.includes(k));
+ reportExplain.innerHTML=found.length?found.map(k=>`<p><b>${safe(k.toUpperCase())}</b><br>${safe(terms[k])}</p>`).join(""):"No common test terms recognised. Check the spelling or consult the laboratory report glossary.";
+ reportExplain.innerHTML+="<p class='notice'>This is general education, not a diagnosis. A clinician should interpret the complete report.</p>";
+}
+function renderVaccines(){
+ const a=get("vaccines")||[];
+ vaccineList.innerHTML=a.length?a.map(x=>`<div class="listitem"><b>${safe(x.name)}</b><br>Date: ${safe(x.date||"Not entered")} · Next due: ${safe(x.due||"Not entered")}</div>`).join(""):"<div class='empty'>No vaccination records.</div>";
+}
+function addVaccine(){
+ if(!vacName.value.trim())return alert("Enter a vaccine name.");
+ const a=get("vaccines")||[];
+ a.unshift({name:vacName.value,date:vacDate.value,due:vacDue.value});
+ put("vaccines",a);vacName.value="";renderVaccines();toast("Vaccination record added.");
+}
+function renderWellness(){
+ const a=get("wellness")||[];
+ wellnessList.innerHTML=a.slice().reverse().map(x=>`<div class="listitem"><div class="between"><b>${safe(x.date)}</b><span class="tag">Sample / saved</span></div>Water: ${safe(x.water)} glasses · Sleep: ${safe(x.sleep)} hours · Steps: ${safe(x.steps)}<br>Meals: ${safe(x.food)}<br>${safe(x.notes)}</div>`).join("");
+ if(!wellDate.value)wellDate.value=new Date().toISOString().slice(0,10);
+ loadStepCount();
+}
+function loadStepCount(){
+ const date=wellDate.value||new Date().toISOString().slice(0,10);
+ stepCount=Number(get("stepCounter_"+date)||0);
+ wellSteps.value=stepCount;
+ updateStepCounterUI();
+}
+function updateStepCounterUI(){
+ stepCountDisplay.textContent=stepCount.toLocaleString();
+ wellSteps.value=stepCount;
+ stepStartBtn.disabled=stepCounterActive;
+ stepPauseBtn.disabled=!stepCounterActive;
+ stepCounterStatus.textContent=stepCounterActive?"Counting":"Paused / Not started";
+ const today=new Date().toISOString().slice(0,10);
+ if(wellDate.value===today&&document.getElementById("dashSteps"))dashSteps.textContent=stepCount.toLocaleString();
+}
+async function startStepCounter(){
+ const today=new Date().toISOString().slice(0,10);
+ if(wellDate.value!==today){toast("Choose today's date to start the live step counter.");return;}
+ if(!window.isSecureContext){stepCounterMessage.textContent="Motion sensors require a secure HTTPS page (or localhost).";return;}
+ if(!("DeviceMotionEvent" in window)){stepCounterMessage.textContent="This browser/device does not provide a motion sensor. A phone with motion-sensor support is required.";return;}
+ try{
+  if(typeof DeviceMotionEvent.requestPermission==="function"){
+   const permission=await DeviceMotionEvent.requestPermission();
+   if(permission!=="granted"){stepCounterMessage.textContent="Motion permission was not granted.";return;}
+  }
+  stepMotionHandler=handleStepMotion;
+  window.addEventListener("devicemotion",stepMotionHandler);
+  stepCounterActive=true;
+  stepCounterMessage.textContent="Counter is active. Carry your phone securely while walking; readings are approximate.";
+  updateStepCounterUI();
+ }catch(e){stepCounterMessage.textContent="Could not access the motion sensor. Check browser permission and try again.";}
+}
+function handleStepMotion(event){
+ let magnitude=null;
+ const a=event.acceleration;
+ if(a&&a.x!==null&&a.y!==null&&a.z!==null){magnitude=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);}
+ else{
+  const g=event.accelerationIncludingGravity;
+  if(g&&g.x!==null&&g.y!==null&&g.z!==null){magnitude=Math.abs(Math.sqrt(g.x*g.x+g.y*g.y+g.z*g.z)-9.81);}
+ }
+ if(magnitude===null||!Number.isFinite(magnitude))return;
+ const now=Date.now(),threshold=1.25;
+ if(magnitude>threshold&&!stepAboveThreshold&&now-stepLastPeak>300){
+  stepCount++;stepLastPeak=now;
+  put("stepCounter_"+(wellDate.value||new Date().toISOString().slice(0,10)),stepCount);
+  updateStepCounterUI();
+ }
+ stepAboveThreshold=magnitude>threshold;
+}
+function pauseStepCounter(){
+ if(stepMotionHandler)window.removeEventListener("devicemotion",stepMotionHandler);
+ stepMotionHandler=null;stepCounterActive=false;stepAboveThreshold=false;
+ stepCounterMessage.textContent="Counter paused. Your count is saved in this browser.";
+ updateStepCounterUI();
+}
+function resetStepCounter(){
+ pauseStepCounter();stepCount=0;
+ put("stepCounter_"+(wellDate.value||new Date().toISOString().slice(0,10)),0);
+ updateStepCounterUI();stepCounterMessage.textContent="Today's counter has been reset.";
+}
+function saveWellness(){
+ const date=wellDate.value||new Date().toISOString().slice(0,10);
+ const a=get("wellness")||[];
+ const item={date,water:Number(wellWater.value||0),sleep:Number(wellSleep.value||0),steps:Number(wellSteps.value||0),food:wellFood.value,notes:wellNotes.value};
+ const idx=a.findIndex(x=>x.date===date);
+ if(idx>=0)a[idx]=item;else a.push(item);
+ a.sort((x,y)=>x.date.localeCompare(y.date));
+ put("wellness",a);renderWellness();renderDashboard();toast("Wellness entry saved.");
+}
+function renderDashboard(){
+ const a=get("wellness")||[],w=a[a.length-1]||{};
+ dashWater.textContent=(w.water??"--")+"/8";
+ dashSleep.textContent=w.sleep!==undefined?w.sleep+"h":"--";
+ const todaySteps=get("stepCounter_"+new Date().toISOString().slice(0,10));
+ dashSteps.textContent=todaySteps!==null?Number(todaySteps).toLocaleString():(w.steps!==undefined?Number(w.steps).toLocaleString():"--");
+ dashReports.textContent=(get("reports")||[]).length;
+ recentActivity.innerHTML=(get("history")||[]).slice(-4).reverse().map(x=>`<div class="listitem"><b>${safe(x.date)}</b><br>${safe(x.details)}</div>`).join("");
+ drawDashChart();
+}
+function chart(id,type,labels,datasets,extra={}){
+ if(charts[id])charts[id].destroy();
+ const ctx=document.getElementById(id);if(!ctx)return;
+ charts[id]=new Chart(ctx,{type,data:{labels,datasets},options:{
+  responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:datasets.length>1}},
+  scales:{y:{beginAtZero:extra.beginAtZero??true},x:{grid:{display:false}}}
+ }});
+}
+function drawDashChart(){
+ const a=get("wellness")||[];
+ chart("dashChart","bar",a.map(x=>x.date.slice(5)),[{label:"Steps",data:a.map(x=>x.steps),backgroundColor:"#4aa9eb",borderRadius:7}],{});
+}
+function drawAnalytics(){
+ const a=get("wellness")||[];
+ const labels=a.map(x=>x.date.slice(5));
+ chart("waterChart","line",labels,[{label:"Water glasses",data:a.map(x=>x.water),borderColor:"#168bdc",backgroundColor:"#168bdc22",fill:true,tension:.35}]);
+ chart("sleepChart","line",labels,[{label:"Sleep hours",data:a.map(x=>x.sleep),borderColor:"#7c75d9",backgroundColor:"#7c75d922",fill:true,tension:.35}]);
+ chart("stepsChart","bar",labels,[{label:"Steps",data:a.map(x=>x.steps),backgroundColor:"#4aa9eb",borderRadius:7}]);
+ const avg=(key)=>a.length?(a.reduce((s,x)=>s+Number(x[key]||0),0)/a.length).toFixed(1):"—";
+ analyticsSummary.innerHTML=`<div class="listitem">Recorded entries: <b>${a.length}</b></div><div class="listitem">Average water intake: <b>${avg("water")} glasses</b></div><div class="listitem">Average sleep: <b>${avg("sleep")} hours</b></div><div class="listitem">Average steps: <b>${Number(avg("steps")).toLocaleString()}</b></div><p class="small muted">A summary of entered demo data, not a clinical assessment.</p>`;
+}
+function drawComparison(){
+ const test=compareTest.value,old=Number(compareOld.value),n=Number(compareNew.value);
+ const names=["August","September","October","November"];
+ const vals=sampleTrends[test];
+ comparisonText.textContent=`Illustrative ${test} value: ${vals[old]} → ${vals[n]}. Difference: ${(vals[n]-vals[old]).toFixed(1)}. This is fictional demonstration data, not a medical interpretation.`;
+ chart("compareChart","bar",[names[old],names[n]],[{label:test,data:[vals[old],vals[n]],backgroundColor:["#93c9f2","#087bdc"],borderRadius:8}]);
+}
+function generateDoctor(){
+ const p=get("profile"),c=get("consent")||{};
+ const sections=[];
+ if(c.profile)sections.push(`<h3>Patient Profile</h3><p><b>Name:</b> ${safe(p.name)} · <b>Age:</b> ${safe(p.age)} · <b>Blood group:</b> ${safe(p.blood)}</p><p><b>City:</b> ${safe(p.city)} · <b>Emergency contact:</b> ${safe(p.emergency)}</p><p><b>Allergies:</b> ${safe(p.allergy)}</p><p><b>Medication notes:</b> ${safe(p.medication)}</p>`);
+ if(c.history)sections.push("<h3>Medical History</h3>"+(get("history")||[]).map(x=>`<p>${safe(x.date)} · ${safe(x.type)}: ${safe(x.details)}</p>`).join(""));
+ if(c.reports)sections.push("<h3>Saved Reports</h3>"+(get("reports")||[]).map(x=>`<p>${safe(x.date)} · ${safe(x.name)}: ${safe(x.text)}</p>`).join(""));
+ if(c.vaccines)sections.push("<h3>Vaccination Records</h3>"+(get("vaccines")||[]).map(x=>`<p>${safe(x.name)} · ${safe(x.date)} · Due: ${safe(x.due)}</p>`).join(""));
+ if(c.wellness)sections.push("<h3>Wellness Records</h3>"+(get("wellness")||[]).map(x=>`<p>${safe(x.date)} · Water: ${safe(x.water)} glasses · Sleep: ${safe(x.sleep)} hours · Steps: ${safe(x.steps)}</p>`).join(""));
+ doctorOutput.innerHTML=`<div class="between"><div><h2>VAAZHVI – Patient Health Summary</h2><p class="muted">Prepared for healthcare professional review</p></div><span class="tag">FICTIONAL DEMO</span></div><hr>${sections.join("<hr>")}<hr><p class="small muted">Generated from fictional sample data. Verify all details before sharing. This document is not a diagnosis or prescription.</p>`;
+}
+function renderReminders(){
+ const a=get("reminders")||[];
+ reminderList.innerHTML=a.length?a.map((x,i)=>`<div class="listitem between"><div><b>${safe(x.message)}</b><br><span class="muted">${safe(x.time)}</span></div><button class="btn danger smallbtn" onclick="deleteReminder(${i})"><i class="bi bi-trash"></i></button></div>`).join(""):"<div class='empty'>No reminders set.</div>";
+}
+function addReminder(){
+ if(!remTime.value)return alert("Select a time.");
+ const a=get("reminders")||[];
+ a.push({message:remMessage.value.trim()||remType.value,time:remTime.value,last:""});
+ put("reminders",a);renderReminders();toast("Reminder saved.");
+}
+function deleteReminder(i){const a=get("reminders")||[];a.splice(i,1);put("reminders",a);renderReminders()}
+async function enableNotifications(){
+ if(!("Notification" in window))return alert("Browser notifications are not supported.");
+ const permission=await Notification.requestPermission();
+ toast(permission==="granted"?"Notifications enabled while this demo is active.":"Notification permission not granted.");
+}
+function checkReminderClock(){
+ if(document.getElementById("app").style.display==="none")return;
+ const now=new Date(),time=now.toTimeString().slice(0,5),date=now.toISOString().slice(0,10);
+ const a=get("reminders")||[];let changed=false;
+ a.forEach(x=>{
+  const k="notified_"+date+"_"+x.time+"_"+x.message;
+  if(x.time===time&&!get(k)){
+   toast("Reminder: "+x.message);
+   if("Notification" in window&&Notification.permission==="granted")new Notification("VAAZHVI Reminder",{body:x.message});
+   put(k,true);changed=true;
+  }
+ });
+}
+setInterval(checkReminderClock,20000);
+function showAid(lang){
+ const t=aidChoice.value;
+ const english={
+  burn:"For a minor burn, cool the area under cool running water. Do not apply ice, oil or home remedies. Seek medical care for serious burns.",
+  cut:"For a minor cut, rinse gently with clean water and apply gentle pressure using a clean cloth. Seek medical care if bleeding is heavy or does not stop.",
+  fracture:"If a fracture is suspected, keep the area still and seek medical care. Do not try to straighten the injured area.",
+  emergency:"For serious symptoms such as breathing difficulty, unconsciousness or chest pain, call 112 in India immediately."
+ };
+ const tamil={
+  burn:"சிறிய தீக்காயத்திற்கு குளிர்ந்த ஓடும் நீரில் அந்தப் பகுதியை குளிர்விக்கவும். ஐஸ், எண்ணெய் அல்லது வீட்டு வைத்தியப் பொருட்களைப் பயன்படுத்த வேண்டாம். கடுமையான தீக்காயத்திற்கு மருத்துவ உதவி பெறவும்.",
+  cut:"சிறிய வெட்டுக் காயத்தை சுத்தமான நீரில் மெதுவாக கழுவி, சுத்தமான துணியால் மென்மையாக அழுத்தம் கொடுக்கவும். இரத்தப்போக்கு அதிகமாக இருந்தால் மருத்துவ உதவி பெறவும்.",
+  fracture:"எலும்பு முறிவு இருக்கலாம் என சந்தேகித்தால் அந்தப் பகுதியை அசைக்காமல் வைத்து மருத்துவ உதவி பெறவும். நேராக்க முயற்சிக்க வேண்டாம்.",
+  emergency:"மூச்சுத்திணறல், மயக்கம் அல்லது நெஞ்சுவலி போன்ற கடுமையான அறிகுறிகள் இருந்தால் இந்தியாவில் உடனடியாக 112-ஐ அழைக்கவும்."
+ };
+ aidOutput.textContent=(lang==="ta"?tamil:english)[t];
+}
+function speakAid(){
+ if(!("speechSynthesis" in window))return alert("Speech output is not supported.");
+ const u=new SpeechSynthesisUtterance(aidOutput.textContent);
+ u.lang=language==="ta"?"ta-IN":"en-IN";speechSynthesis.speak(u);
+}
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return alert("Voice input is not supported in this browser. Try Chrome.");
+ const r=new SR();r.lang=language==="ta"?"ta-IN":"en-IN";
+ r.onresult=e=>{voiceText.textContent=e.results[0][0].transcript;};
+ r.onerror=()=>{voiceText.textContent="Voice recognition could not start. Check microphone permission.";};
+ r.start();
+}
+function searchHospital(){
+ const area=hospitalArea.value.trim();if(!area)return alert("Enter a location.");
+ const spec=hospitalSpecialty.value;
+ window.open("https://www.google.com/maps/search/"+encodeURIComponent(spec+" in "+area),"_blank");
+}
+function nearbyHospital(){
+ if(!navigator.geolocation)return alert("Geolocation is not available.");
+ navigator.geolocation.getCurrentPosition(pos=>{
+  window.open("https://www.google.com/maps/search/hospitals/@"+pos.coords.latitude+","+pos.coords.longitude+",14z","_blank");
+ },()=>alert("Location permission was not granted."));
+}
+function searchBlood(){
+ const area=bloodArea.value.trim();const group=bloodGroup.value;
+ const url="https://eraktkosh.mohfw.gov.in/";
+ window.open(url,"_blank");
+ toast("Official blood portal opened. Search using your location and blood group.");
+}
+function askSearch(){
+ const q=askQuestion.value.trim();if(!q)return alert("Enter a question.");
+ const url="https://www.google.com/search?q="+encodeURIComponent(q+" site:who.int OR site:mohfw.gov.in OR site:nhp.gov.in");
+ askAnswer.innerHTML=`<b>Trusted-source search prepared</b><p>Your query: ${safe(q)}</p><a href="${url}" target="_blank" rel="noopener">Open search results from trusted health sources →</a>`;
+}
+function globalSearchAction(){
+ const q=globalSearch.value.trim();if(!q)return;
+ askQuestion.value=q;go("ask");askSearch();
+}
+function loadConsent(){
+ const c=get("consent")||seed.consent;
+ consentProfile.checked=!!c.profile;consentHistory.checked=!!c.history;
+ consentReports.checked=!!c.reports;consentVaccines.checked=!!c.vaccines;
+ consentWellness.checked=!!c.wellness;
+}
+function saveConsent(){
+ put("consent",{profile:consentProfile.checked,history:consentHistory.checked,reports:consentReports.checked,vaccines:consentVaccines.checked,wellness:consentWellness.checked});
+ consentMsg.innerHTML="<div class='success'>Preferences saved for this browser's demo summary.</div>";
+}
+</script>
+</body>
+</html>
